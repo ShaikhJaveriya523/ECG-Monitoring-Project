@@ -1,0 +1,134 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ECG Monitor | Registration</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body class="register-page">
+
+    <div class="auth-container register-container">
+
+        <div class="register-card">
+
+            <div class="brand register-brand">
+                <i class="fa-solid fa-heart-pulse"></i>
+                <span>ECG<span>Monitor</span></span>
+            </div>
+
+            <h2>Create Account</h2>
+
+            <p class="subtitle">
+                Register to start monitoring your ECG
+            </p>
+
+
+            <form onsubmit="registerUser(event)">
+
+                <div class="form-row">
+
+                    <div class="input-box">
+                        <i class="fa-solid fa-user"></i>
+                        <input type="text"
+                               id="fullName"
+                               placeholder="Full Name"
+                               required>
+                    </div>
+
+                    <div class="input-box">
+                        <i class="fa-solid fa-calendar"></i>
+                        <input type="number"
+                               id="age"
+                               placeholder="Age"
+                               min="1"
+                               max="120"
+                               required>
+                    </div>
+
+                </div>
+
+
+                <div class="input-box">
+                    <i class="fa-solid fa-envelope"></i>
+
+                    <input type="email"
+                           id="registerEmail"
+                           placeholder="Email Address"
+                           required>
+                </div>
+
+
+                <div class="input-box">
+                    <i class="fa-solid fa-phone"></i>
+
+                    <input type="tel"
+                           id="phone"
+                           placeholder="Mobile Number"
+                           required>
+                </div>
+
+
+                <div class="form-row">
+
+                    <div class="input-box">
+                        <i class="fa-solid fa-lock"></i>
+
+                        <input type="password"
+                               id="registerPassword"
+                               placeholder="Password"
+                               required>
+
+                        <i class="fa-solid fa-eye password-eye"
+                           onclick="togglePassword('registerPassword', this)">
+                        </i>
+                    </div>
+
+
+                    <div class="input-box">
+                        <i class="fa-solid fa-shield-halved"></i>
+
+                        <input type="password"
+                               id="confirmPassword"
+                               placeholder="Confirm Password"
+                               required>
+                    </div>
+
+                </div>
+
+
+                <label class="terms">
+                    <input type="checkbox" required>
+                    I agree to the Terms & Conditions
+                </label>
+
+
+                <button type="submit" class="auth-btn">
+                    Create Account
+                    <i class="fa-solid fa-user-plus"></i>
+                </button>
+
+            </form>
+
+
+            <p class="account-text">
+                Already have an account?
+                <a href="index.html">Login</a>
+            </p>
+
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
+

@@ -1,0 +1,603 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ECG Monitor | Dashboard</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+
+
+<body class="dashboard-page">
+
+
+<!-- SIDEBAR -->
+
+<aside class="sidebar">
+
+    <div class="sidebar-logo">
+        <i class="fa-solid fa-heart-pulse"></i>
+
+        <span>
+            ECG<span>Monitor</span>
+        </span>
+    </div>
+
+
+    <nav>
+
+        <a href="#" class="active">
+            <i class="fa-solid fa-chart-line"></i>
+            Dashboard
+        </a>
+
+        <a href="#">
+            <i class="fa-solid fa-heart-pulse"></i>
+            Live ECG
+        </a>
+
+        <a href="#">
+            <i class="fa-solid fa-clock-rotate-left"></i>
+            ECG History
+        </a>
+
+        <a href="#">
+            <i class="fa-solid fa-bell"></i>
+            Alerts
+        </a>
+
+        <a href="#">
+            <i class="fa-solid fa-user"></i>
+            Profile
+        </a>
+
+    </nav>
+
+
+    <div class="sidebar-bottom">
+
+        <a href="#">
+            <i class="fa-solid fa-gear"></i>
+            Settings
+        </a>
+
+        <a <a href="#" class="logout-link" onclick="logoutUser(event)"></a>
+            <i class="fa-solid fa-right-from-bracket"></i>
+            Logout
+        </a>
+
+    </div>
+
+</aside>
+
+
+
+<!-- MAIN CONTENT -->
+
+<main class="dashboard-main">
+
+
+    <!-- TOP BAR -->
+
+    <header class="topbar">
+
+        <div class="top-left">
+
+            <!-- PROFILE ICON -->
+
+            <div class="profile-icon">
+
+                <i class="fa-solid fa-user"></i>
+
+            </div>
+
+
+            <div>
+
+                <h3 id="patientName">
+                    Welcome, Patient
+                </h3>
+
+                <p>
+                    Real-Time ECG Monitoring
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="top-right">
+
+            <div class="connection-status">
+
+                <span class="status-dot"></span>
+
+                Device Connected
+
+            </div>
+
+
+        
+            <!-- LOGIN / LOGOUT ICON -->
+            <a href="index.html"
+            class="top-logout"
+            title="Logout"
+            onclick="logoutUser(event)">
+            <i class="fa-solid fa-right-from-bracket"></i>
+          </a>
+        </div>
+    </header>
+
+
+    <!-- PAGE TITLE -->
+
+    <section class="dashboard-heading">
+
+        <div>
+
+            <h1>ECG Dashboard</h1>
+
+            <p>
+                Monitor your heart activity in real time.
+            </p>
+
+        </div>
+        <div class="monitoring-controls">
+
+            <button id="startBtn" class="control-btn start-btn">
+                <i class="fa-solid fa-play"></i>
+                Start Monitoring
+            </button>
+
+            <button id="stopBtn" class="control-btn stop-btn">
+                <i class="fa-solid fa-stop"></i>
+                Stop Monitoring
+            </button>
+
+        </div>
+
+
+        <div class="monitoring-badge">
+
+            <span></span>
+
+            Monitoring Active
+
+        </div>
+
+    </section>
+
+
+
+    <!-- STAT CARDS -->
+
+    <section class="stats-grid">
+
+
+        <div class="stat-card">
+
+            <div class="stat-icon heart">
+
+                <i class="fa-solid fa-heart-pulse"></i>
+
+            </div>
+
+            <div>
+
+                <p>Heart Rate</p>
+
+                <h2 id="heartRate">-- <small>BPM</small></h2>
+
+                <span class="normal-text">
+                    Normal Range
+                </span>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="stat-card">
+
+            <div class="stat-icon signal">
+
+                <i class="fa-solid fa-wave-square"></i>
+
+            </div>
+
+            <div>
+
+                <p>ECG Signal</p>
+
+                <h2>Good</h2>
+
+                <span class="normal-text">
+                    Signal Quality
+                </span>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="stat-card">
+
+            <div class="stat-icon ai">
+
+                <i class="fa-solid fa-brain"></i>
+
+            </div>
+
+            <div>
+
+                <p>AI Analysis</p>
+
+                <h2>Normal</h2>
+
+                <span class="normal-text">
+                    Current Pattern
+                </span>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="stat-card">
+
+            <div class="stat-icon alert">
+
+                <i class="fa-solid fa-triangle-exclamation"></i>
+
+            </div>
+
+            <div>
+
+                <p>Alerts</p>
+
+                <h2>0</h2>
+
+                <span class="normal-text">
+                    No New Alerts
+                </span>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ECG SECTION -->
+
+    <section class="dashboard-grid">
+
+
+        <!-- ECG GRAPH -->
+
+        <div class="ecg-card">
+
+            <div class="card-header">
+
+                <div>
+
+                    <h2>Live ECG Signal</h2>
+
+                    <p>
+                        Real-time heart activity waveform
+                    </p>
+
+                </div>
+
+
+                <div class="live-indicator">
+
+                    <span></span>
+
+                    LIVE
+
+                </div>
+
+            </div>
+
+
+            <div class="ecg-screen">
+
+                <div class="grid-lines"></div>
+
+                <svg class="ecg-wave"
+                     viewBox="0 0 1000 300"
+                     preserveAspectRatio="none">
+
+                    <polyline
+                        points="
+                        0,150
+                        80,150
+                        100,145
+                        120,150
+                        150,150
+                        165,150
+                        180,120
+                        195,220
+                        210,150
+                        250,150
+                        300,150
+                        350,150
+                        365,145
+                        380,150
+                        410,150
+                        425,110
+                        440,225
+                        455,150
+                        500,150
+                        550,150
+                        600,150
+                        615,145
+                        630,150
+                        660,150
+                        675,115
+                        690,220
+                        705,150
+                        750,150
+                        800,150
+                        850,150
+                        865,145
+                        880,150
+                        910,150
+                        925,115
+                        940,220
+                        955,150
+                        1000,150"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="3">
+                    </polyline>
+
+                </svg>
+
+            </div>
+
+
+            <div class="ecg-footer">
+
+                <span>
+                    <i class="fa-solid fa-circle"></i>
+                    Signal Receiving
+                </span>
+
+                <span>
+                    Sampling: Real-Time
+                </span>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- PATIENT INFORMATION -->
+
+        <div class="patient-card">
+
+            <div class="card-header">
+
+                <div>
+
+                    <h2>Patient Profile</h2>
+
+                    <p>
+                        Current monitoring information
+                    </p>
+
+                </div>
+
+                <i class="fa-solid fa-user-circle profile-large"></i>
+
+            </div>
+
+
+            <div class="patient-info">
+
+                <div>
+
+                    <span>Name</span>
+
+                    <strong id="profileName">
+                        Patient
+                    </strong>
+
+                </div>
+
+
+                <div>
+
+                    <span>Age</span>
+
+                    <strong id="profileAge">
+                        --
+                    </strong>
+
+                </div>
+
+
+                <div>
+
+                    <span>Device</span>
+
+                    <strong>
+                        ESP32 + AD8232
+                    </strong>
+
+                </div>
+
+
+                <div>
+
+                    <span>Monitoring</span>
+
+                    <strong class="active-text">
+                        Active
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <button class="profile-btn">
+
+                <i class="fa-solid fa-user-pen"></i>
+
+                View Profile
+
+            </button>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- BOTTOM CARDS -->
+
+    <section class="bottom-grid">
+
+
+        <div class="analysis-card">
+
+            <div class="card-header">
+
+                <div>
+
+                    <h2>Heart Rhythm Analysis</h2>
+
+                    <p>
+                        AI-based ECG pattern analysis
+                    </p>
+
+                </div>
+
+                <i class="fa-solid fa-microchip"></i>
+
+            </div>
+
+
+            <div class="analysis-result">
+
+                <div class="result-icon">
+
+                    <i class="fa-solid fa-check"></i>
+
+                </div>
+
+                <div>
+
+                    <h3>Normal Pattern</h3>
+
+                    <p>
+                        No possible abnormal rhythm detected.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="alert-card">
+
+            <div class="card-header">
+
+                <div>
+
+                    <h2>System Status</h2>
+
+                    <p>
+                        Monitoring device status
+                    </p>
+
+                </div>
+
+                <i class="fa-solid fa-shield-heart"></i>
+
+            </div>
+
+
+            <div class="system-status">
+
+                <div>
+
+                    <span class="status-dot"></span>
+
+                    ECG Sensor
+
+                    <strong>Connected</strong>
+
+                </div>
+
+
+                <div>
+
+                    <span class="status-dot"></span>
+
+                    ESP32
+
+                    <strong>Connected</strong>
+
+                </div>
+
+
+                <div>
+
+                    <span class="status-dot"></span>
+
+                    Monitoring
+
+                    <strong>Active</strong>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <footer>
+
+        <p>
+            ECG Monitor © 2026 | Continuous ECG Monitoring System
+        </p>
+
+        <span>
+            Monitoring & Alert Purpose Only
+        </span>
+
+    </footer>
+
+
+</main>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
+
